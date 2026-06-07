@@ -1,0 +1,7 @@
+{
+  "name": "StudyConnect",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
