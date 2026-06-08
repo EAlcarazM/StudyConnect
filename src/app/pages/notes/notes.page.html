@@ -1,0 +1,55 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="secondary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/groups" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 700;">Bitácora de Apuntes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" style="--background: #fdfefe;">
+
+  <ion-card style="border-radius: 16px; margin: 0 0 25px 0; border-top: 4px solid #3b71ca; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+    <ion-card-content>
+      <ion-item lines="none" style="--background: #f4f6f9; border-radius: 10px; margin-bottom: 10px;">
+        <ion-input label="Título de la Nota" labelPlacement="stacked" [(ngModel)]="noteTitle" placeholder="Ej. Repaso de Arquitectura"></ion-input>
+      </ion-item>
+      <ion-item lines="none" style="--background: #f4f6f9; border-radius: 10px; margin-bottom: 15px;">
+        <ion-textarea label="Contenido del Apunte" labelPlacement="stacked" [(ngModel)]="noteContent" placeholder="Redacta las conclusiones compartidas..." rows="3"></ion-textarea>
+      </ion-item>
+      <ion-button expand="block" style="--border-radius: 10px; font-weight: 600;" color="secondary" (click)="saveNote()">
+        Guardar en Bitácora
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <h4 style="font-weight: 700; color: #2c3e50; margin-left: 5px; margin-bottom: 15px;">Apuntes Publicados</h4>
+
+  <div *ngFor="let note of notes" style="background: #fffdf3; border: 1px solid #f9e79f; border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 8px rgba(0,0,0,0.02);">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <h3 style="margin: 0; font-weight: 700; color: #7d6608; font-size: 1.1rem;">📌 {{ note.title }}</h3>
+      <span style="font-size: 0.75rem; color: #9a7d0a; background: #fef9e7; padding: 4px 8px; border-radius: 6px; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+        <ion-icon name="calendar-outline"></ion-icon> {{ note.date }}
+      </span>
+    </div>
+    
+    <p style="margin: 10px 0; color: #515a5a; font-size: 0.95rem; line-height: 1.4; white-space: pre-line;">
+      {{ note.content }}
+    </p>
+
+    <div style="text-align: right; margin-top: 5px;">
+      <ion-button fill="clear" color="warning" size="small" (click)="editNote(note)">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="danger" size="small" (click)="deleteNote(note.id)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div *ngIf="notes.length === 0" style="text-align: center; padding: 40px; color: #bdc3c7;">
+    <ion-icon name="document-text-outline" style="font-size: 3rem; opacity: 0.5; margin-bottom: 8px;"></ion-icon>
+    <p style="margin: 0;">Este grupo aún no tiene apuntes guardados.</p>
+  </div>
+
+</ion-content>

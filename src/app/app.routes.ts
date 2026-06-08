@@ -3,14 +3,19 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
+    redirectTo: 'groups',
+    pathMatch: 'full',
   },
   {
-    path: 'tab4',
-    loadComponent: () => import('./tab4/tab4.page').then( m => m.Tab4Page)
+    path: 'groups',
+    loadComponent: () => import('./pages/groups/groups.page').then(m => m.GroupsPage)
   },
   {
-    path: 'tab5',
-    loadComponent: () => import('./tab5/tab5.page').then( m => m.Tab5Page)
+    path: 'group-detail/:id',
+    loadComponent: () => import('./pages/group-detail/group-detail.page').then(m => m.GroupDetailPage)
   },
+  {
+    path: 'notes/:groupId',
+    loadComponent: () => import('./pages/notes/notes.page').then(m => m.NotesPage)
+  }
 ];

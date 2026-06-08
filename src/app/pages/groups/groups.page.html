@@ -1,0 +1,77 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="tertiary">
+    <ion-title style="font-weight: 800; font-size: 1.4rem; letter-spacing: 0.5px;">
+      🚀 StudyConnect
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" style="--background: #f7f9fc;">
+  
+  <div style="background: linear-gradient(135deg, #50c878, #0073e6); padding: 20px; border-radius: 16px; color: white; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,115,230,0.2);">
+    <h2 style="margin: 0; font-weight: 700;">¡Hola de nuevo! 👋</h2>
+    <p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 0.9rem;">Administra tus equipos de estudio y mantén tus apuntes sincronizados en tiempo real.</p>
+  </div>
+
+  <ion-card style="border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin: 0 0 24px 0;">
+    <ion-card-header>
+      <ion-card-title style="font-size: 1.1rem; font-weight: 700; color: #333; display: flex; align-items: center; gap: 8px;">
+        <ion-icon name="folder-outline" color="primary"></ion-icon> Nuevo Espacio de Estudio
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none" style="--background: #f0f4f8; border-radius: 10px; margin-bottom: 12px;">
+        <ion-input label="Nombre del Grupo" labelPlacement="stacked" [(ngModel)]="newGroupName" placeholder="Ej. Laboratorio de Física"></ion-input>
+      </ion-item>
+      <ion-item lines="none" style="--background: #f0f4f8; border-radius: 10px; margin-bottom: 15px;">
+        <ion-input label="Descripción" labelPlacement="stacked" [(ngModel)]="newGroupDesc" placeholder="Ej. Preparación Examen Final"></ion-input>
+      </ion-item>
+      <ion-button expand="block" style="--border-radius: 10px; font-weight: 600; height: 45px;" color="success" (click)="saveGroup()">
+        Crear Espacio
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list-header style="padding-left: 0; margin-bottom: 10px;">
+    <ion-label style="font-size: 1.2rem; font-weight: 700; color: #2c3e50;">Tus Grupos Activos</ion-label>
+  </ion-list-header>
+
+  <div *ngFor="let group of groups" style="background: white; border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-left: 5px solid #0073e6;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div>
+        <h3 style="margin: 0; font-weight: 700; color: #2c3e50; font-size: 1.15rem;">{{ group.name }}</h3>
+        <p style="margin: 4px 0 12px 0; color: #7f8c8d; font-size: 0.9rem;">{{ group.description || 'Sin descripción disponible.' }}</p>
+      </div>
+      <ion-badge color="primary" style="padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;">
+        👥 {{ group.members?.length || 0 }} alumnos
+      </ion-badge>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eaedf1; margin: 8px 0 12px 0;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; gap: 8px;">
+        <ion-button size="small" fill="solid" color="light" style="--border-radius: 8px; font-weight: 600; color: #0073e6;" [routerLink]="['/group-detail', group.id]">
+          <ion-icon slot="start" name="people-outline"></ion-icon> Alumnos
+        </ion-button>
+        <ion-button size="small" fill="solid" color="secondary" style="--border-radius: 8px; font-weight: 600;" [routerLink]="['/notes', group.id]">
+          <ion-icon slot="start" name="document-text-outline"></ion-icon> Apuntes
+        </ion-button>
+      </div>
+      
+      <div>
+        <ion-button fill="clear" color="warning" style="margin: 0;" (click)="editGroup(group)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" color="danger" style="margin: 0;" (click)="removeGroup(group.id)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="groups.length === 0" style="text-align: center; padding: 40px 20px; color: #95a5a6;">
+    <ion-icon name="book-outline" style="font-size: 3.5rem; opacity: 0.4; margin-bottom: 10px;"></ion-icon>
+    <p style="margin: 0; font-size: 1rem;">Aún no tienes grupos creados. ¡Empieza creando uno arriba!</p>
+  </div>
+</ion-content>
